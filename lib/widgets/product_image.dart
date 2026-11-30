@@ -15,18 +15,29 @@ class ProductImage extends StatelessWidget {
       );
     }
 
+    if (image.startsWith('assets/')) {
+      return Image.asset(
+        image,
+        width: double.infinity,
+        fit: BoxFit.cover,
+        errorBuilder: (_, _, _) => _imageErrorPlaceholder(),
+      );
+    }
+
     return Image.network(
       image,
       width: double.infinity,
       fit: BoxFit.cover,
-      errorBuilder: (_, _, _) => Container(
-        color: Colors.grey.shade200,
-        alignment: Alignment.center,
-        child: const Icon(Icons.broken_image_outlined, size: 48),
-      ),
+      errorBuilder: (_, _, _) => _imageErrorPlaceholder(),
       loadingBuilder: (_, child, progress) => progress == null
           ? child
           : const Center(child: CircularProgressIndicator(strokeWidth: 2)),
     );
   }
+
+  Widget _imageErrorPlaceholder() => Container(
+    color: Colors.grey.shade200,
+    alignment: Alignment.center,
+    child: const Icon(Icons.broken_image_outlined, size: 48),
+  );
 }
