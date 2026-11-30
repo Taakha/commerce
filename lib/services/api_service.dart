@@ -6,6 +6,8 @@ import 'package:http/http.dart' as http;
 import '../models/product.dart';
 
 class ApiService {
+  const ApiService();
+
   static final Uri productsUri = Uri.parse('https://api.bcommerce.ug/products');
 
   Future<List<Product>> fetchProducts() async {

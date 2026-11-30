@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../data/demo_products.dart';
 import '../models/product.dart';
 import '../providers/cart_provider.dart';
 import '../services/api_service.dart';
@@ -10,17 +11,22 @@ import 'cart_screen.dart';
 import 'product_details_screen.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({
+    super.key,
+    this.apiService = const ApiService(),
+  });
+
+  final ApiService apiService;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final _apiService = ApiService();
   final _searchController = TextEditingController();
   List<Product> _products = [];
   bool _isLoading = true;
+  bool _usingDemoProducts = false;
   String? _errorMessage;
   String _searchText = '';
   String _selectedCategory = 'All';
@@ -47,19 +53,31 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _fetchProducts() async {
     setState(() {
       _isLoading = true;
-      _errorMessage = null;
+      _errorMessage = _usingDemoProducts
+          ? 'The API is unavailable; showing local demo products while retrying.'
+          : null;
     });
     try {
-      final products = await _apiService.fetchProducts();
+      final products = await widget.apiService.fetchProducts();
       if (!mounted) return;
       setState(() {
         _products = products;
         _isLoading = false;
+        _usingDemoProducts = false;
+        _errorMessage = null;
       });
     } catch (error) {
       if (!mounted) return;
       setState(() {
-        _errorMessage = error.toString();
+        if (_products.isEmpty) {
+          _products = demoProducts;
+          _usingDemoProducts = true;
+        }
+        final productSource = _usingDemoProducts
+            ? 'Showing local demo products.'
+            : 'Previously loaded products remain visible.';
+        _errorMessage =
+            'Could not load products from the API. $productSource $error';
         _isLoading = false;
       });
     }

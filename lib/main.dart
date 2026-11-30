@@ -18,7 +18,12 @@ Future<void> main() async {
 }
 
 class BCommerceApp extends StatelessWidget {
-  const BCommerceApp({super.key});
+  const BCommerceApp({
+    super.key,
+    this.home = const HomeScreen(),
+  });
+
+  final Widget home;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +35,7 @@ class BCommerceApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF8B5CF6)),
         scaffoldBackgroundColor: const Color(0xFFF7F8FC),
       ),
-      home: const HomeScreen(),
+      home: home,
     );
   }
 }
