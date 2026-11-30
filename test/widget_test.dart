@@ -2,6 +2,7 @@ import 'package:b_commerce/models/product.dart';
 import 'package:b_commerce/main.dart';
 import 'package:b_commerce/screens/home_screen.dart';
 import 'package:b_commerce/services/api_service.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
@@ -38,6 +39,8 @@ void main() {
     expect(find.textContaining('Showing local demo products.'), findsOneWidget);
     expect(find.text('Laptop'), findsOneWidget);
     expect(find.text('Smartphone'), findsOneWidget);
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -500));
+    await tester.pumpAndSettle();
     expect(find.text('Shoes'), findsOneWidget);
   });
 }

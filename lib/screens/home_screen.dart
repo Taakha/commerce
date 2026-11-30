@@ -11,10 +11,7 @@ import 'cart_screen.dart';
 import 'product_details_screen.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({
-    super.key,
-    this.apiService = const ApiService(),
-  });
+  const HomeScreen({super.key, this.apiService = const ApiService()});
 
   final ApiService apiService;
 

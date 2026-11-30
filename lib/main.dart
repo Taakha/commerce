@@ -18,10 +18,7 @@ Future<void> main() async {
 }
 
 class BCommerceApp extends StatelessWidget {
-  const BCommerceApp({
-    super.key,
-    this.home = const HomeScreen(),
-  });
+  const BCommerceApp({super.key, this.home = const HomeScreen()});
 
   final Widget home;
 
